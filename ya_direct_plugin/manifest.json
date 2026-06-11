@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "YaDirect Placement Analyzer",
+  "description": "Analyzes Yandex.Direct statistics tables and highlights placements that match optimization criteria.",
+  "version": "0.1.0",
+  "action": {
+    "default_title": "YaDirect Analyzer",
+    "default_popup": "src/popup/popup.html"
+  },
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://direct.yandex.ru/*",
+        "https://direct.yandex.com/*"
+      ],
+      "js": [
+        "src/content/bootstrap.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "src/content/content-app.js",
+        "src/core/*.js"
+      ],
+      "matches": [
+        "https://direct.yandex.ru/*",
+        "https://direct.yandex.com/*"
+      ]
+    }
+  ]
+}
